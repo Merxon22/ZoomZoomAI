@@ -38,12 +38,14 @@ height = 0.2
 
 [node name="kamaro_body" unique_id=1412194698 node_paths=PackedStringArray("exhaust_particle_system") instance=ExtResource("1_v5jur")]
 collision_layer = 2
-mass = 1500.0
+center_of_mass_mode = 1
 script = ExtResource("2_apw48")
-max_wheel_steer = 0.7853981633974483
-engine_power = 5000.0
-brake_force = 200.0
-upright_torque = 20000.0
+max_wheel_steer = 0.5235987755982988
+engine_power = 200.0
+brake_force = 0.2
+max_forward_speed = 225.0
+downward_force = 100.0
+upright_torque = 300.0
 exhaust_particle_system = NodePath("ExhuastParticles")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1481415742]
@@ -51,17 +53,21 @@ shape = SubResource("ConvexPolygonShape3D_apw48")
 
 [node name="kamaro_wheel" parent="." index="2" unique_id=598255969 instance=ExtResource("2_6hxaj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.1342409, 1.5)
+use_as_traction = false
 use_as_steering = true
 
 [node name="kamaro_wheel2" parent="." index="3" unique_id=275950489 instance=ExtResource("2_6hxaj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.1342409, 1.5)
+use_as_traction = false
 use_as_steering = true
 
 [node name="kamaro_wheel3" parent="." index="4" unique_id=1227965121 instance=ExtResource("2_6hxaj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.1342409, -1.4455876)
+wheel_friction_slip = 6.0
 
 [node name="kamaro_wheel4" parent="." index="5" unique_id=1506652658 instance=ExtResource("2_6hxaj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.1342409, -1.4455876)
+wheel_friction_slip = 6.0
 
 [node name="ExhuastParticles" type="GPUParticles3D" parent="." index="6" unique_id=1829911080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42747205, 0.102728054, -2.363132)

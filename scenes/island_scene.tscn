@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://1qdyprxixynb" path="res://models/IslandA/Island Landscape.blend" id="1_0kpsk"]
 [ext_resource type="PackedScene" uid="uid://cscjsi4i0subd" path="res://vehicles/player_vehicle/vehicle_base.tscn" id="2_edv0t"]
-[ext_resource type="Script" uid="uid://c0pqpeifeuoia" path="res://camera/third_person_camera.gd" id="3_phnmh"]
+[ext_resource type="PackedScene" uid="uid://dgn8hn1mnmxty" path="res://camera/third_person_camera.tscn" id="3_phnmh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0kpsk"]
 sky_top_color = Color(0.23789483, 0.46333736, 0.6792527, 1)
@@ -15,9 +15,6 @@ sky_material = SubResource("ProceduralSkyMaterial_0kpsk")
 [sub_resource type="Environment" id="Environment_0kpsk"]
 background_mode = 2
 sky = SubResource("Sky_edv0t")
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_phnmh"]
-radius = 0.1
 
 [node name="IslandScene" type="Node3D" unique_id=501782583]
 
@@ -33,29 +30,10 @@ environment = SubResource("Environment_0kpsk")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.19352591, 5.0622854, -36.549133)
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, 0.2, 0)
-engine_power = 3000.0
-brake_force = 50.0
-max_forward_speed = 225.0
-upright_torque = 3000.0
 
-[node name="ThirdPersonCamera" type="Node3D" parent="." unique_id=814534037 node_paths=PackedStringArray("_spring_arm", "_tracking_vehicle")]
+[node name="ThirdPersonCamera" parent="." unique_id=1990453678 node_paths=PackedStringArray("_tracking_vehicle") instance=ExtResource("3_phnmh")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.19352591, 5.0622854, -36.549133)
-script = ExtResource("3_phnmh")
-_spring_arm = NodePath("SpringArm3D")
-mouse_sensitivity = 0.01
-max_spring_length = 40.0
 _tracking_vehicle = NodePath("../kamaro_body")
-
-[node name="SpringArm3D" type="SpringArm3D" parent="ThirdPersonCamera" unique_id=1070374646]
-collision_mask = 5
-shape = SubResource("SphereShape3D_phnmh")
-spring_length = 20.0
-
-[node name="Camera3D" type="Camera3D" parent="ThirdPersonCamera/SpringArm3D" unique_id=1449538871]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
-fov = 45.0
-near = 0.1
-far = 2000.0
 
 [node name="Obstacles" type="Node3D" parent="." unique_id=464412933]
 

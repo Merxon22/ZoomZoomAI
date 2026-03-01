@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 		brake = 0
 
 	# Smoothly adjust steering based on speed (less steering at higher speeds)
-	steering = move_toward(steering, _control_input.x * max_wheel_steer * maxf(1 - kmh_velocity / 150, 0.5), delta * 5)
+	steering = move_toward(steering, _control_input.x * max_wheel_steer * maxf(1 - kmh_velocity / 120, 0.2), delta * 5)
 
 	# Only apply engine force if below max speed and fuel is available
 	if max_reverse_speed + 0.5 < kmh_velocity and kmh_velocity < max_forward_speed + 0.5:

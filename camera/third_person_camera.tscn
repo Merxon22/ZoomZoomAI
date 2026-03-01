@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dgn8hn1mnmxty"]
+
+[ext_resource type="Script" uid="uid://c0pqpeifeuoia" path="res://camera/third_person_camera.gd" id="1_7co1n"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_phnmh"]
+radius = 0.1
+
+[node name="ThirdPersonCamera" type="Node3D" unique_id=1990453678 node_paths=PackedStringArray("_spring_arm", "_tracking_vehicle")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("1_7co1n")
+_spring_arm = NodePath("SpringArm3D")
+mouse_sensitivity = 0.01
+max_spring_length = 40.0
+_tracking_vehicle = NodePath("")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1292166176]
+collision_mask = 5
+shape = SubResource("SphereShape3D_phnmh")
+spring_length = 20.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1607481588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+fov = 45.0
+near = 0.1
+far = 2000.0

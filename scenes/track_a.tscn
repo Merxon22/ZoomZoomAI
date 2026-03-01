@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://ebnof35xdakd"]
+
+[ext_resource type="PackedScene" uid="uid://d0j5jxnaon3el" path="res://models/TrackA/TrackA.blend" id="1_xrwta"]
+[ext_resource type="PackedScene" uid="uid://cscjsi4i0subd" path="res://vehicles/player_vehicle/vehicle_base.tscn" id="2_i5thi"]
+[ext_resource type="Texture2D" uid="uid://tpuivfuaccnm" path="res://textures/checkerboard.png" id="2_seuoh"]
+[ext_resource type="PackedScene" uid="uid://dgn8hn1mnmxty" path="res://camera/third_person_camera.tscn" id="3_kl1xs"]
+[ext_resource type="Material" uid="uid://cqmflrkj8cff3" path="res://materials/warning_block_mat.tres" id="4_23tsm"]
+[ext_resource type="Material" uid="uid://lyrq7537lgw4" path="res://materials/warning_barricade.tres" id="5_aba12"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xrwta"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_i5thi"]
+sky_material = SubResource("ProceduralSkyMaterial_xrwta")
+
+[sub_resource type="Environment" id="Environment_kl1xs"]
+background_mode = 2
+sky = SubResource("Sky_i5thi")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_iuiys"]
+size = Vector3(10, 1, 28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6a73h"]
+albedo_texture = ExtResource("2_seuoh")
+uv1_scale = Vector3(8, 16, 1)
+
+[node name="TrackAScene" type="Node3D" unique_id=262385687]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1312561836]
+environment = SubResource("Environment_kl1xs")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=84007341]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="TrackA" parent="." unique_id=1305429019 instance=ExtResource("1_xrwta")]
+
+[node name="StartingLine" type="MeshInstance3D" parent="TrackA" unique_id=249341968]
+transform = Transform3D(1, 0, 0, 0, 0.9998766, 0.015707318, 0, -0.015707318, 0.9998766, -15.884048, -11.099862, 154.8251)
+mesh = SubResource("BoxMesh_iuiys")
+surface_material_override/0 = SubResource("StandardMaterial3D_6a73h")
+
+[node name="kamaro_body" parent="." unique_id=1412194698 instance=ExtResource("2_i5thi")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.795239, -10.706494, 155.17967)
+metadata/_edit_group_ = true
+
+[node name="ThirdPersonCamera" parent="." unique_id=1990453678 node_paths=PackedStringArray("_tracking_vehicle") instance=ExtResource("3_kl1xs")]
+max_spring_length = 80.0
+_tracking_vehicle = NodePath("../kamaro_body")
+
+[node name="Barricades" type="Node3D" parent="." unique_id=1596155031]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Barricades" unique_id=744162623]
+transform = Transform3D(1, 0, 0, 0, 0.9294098, -0.36904934, 0, 0.36904934, 0.9294098, -45.90266, 16.379333, 5.1240954)
+use_collision = true
+radius = 4.0
+height = 6.0
+sides = 16
+material = ExtResource("4_23tsm")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Barricades" unique_id=1558494205]
+transform = Transform3D(0.9963244, 0.085660376, 0, -0.085660376, 0.9963244, 0, 0, 0, 1, -48.130768, -7.9119997, 86.53702)
+use_collision = true
+radius = 4.0
+height = 6.0
+sides = 16
+material = ExtResource("4_23tsm")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Barricades" unique_id=1898747417]
+transform = Transform3D(0.95863116, 0, 0.28465134, 0, 1, 0, -0.28465134, 0, 0.95863116, -38.60388, 13.446173, -114.70289)
+use_collision = true
+radius = 4.0
+height = 6.0
+sides = 16
+material = ExtResource("4_23tsm")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Barricades" unique_id=2021817145]
+transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 146.03809, -7.568177, 30.046444)
+use_collision = true
+radius = 4.0
+height = 6.0
+sides = 16
+material = ExtResource("4_23tsm")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Barricades" unique_id=733470716]
+transform = Transform3D(-0.8447297, 0.06116094, -0.53168666, 3.7252903e-09, 0.9934488, 0.11427828, 0.53519285, 0.09653429, -0.83919567, 134.07918, -6.1358676, -94.53724)
+use_collision = true
+size = Vector3(0.2, 4, 20)
+material = ExtResource("5_aba12")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Barricades" unique_id=81861521]
+transform = Transform3D(-0.7981306, 0.06879716, -0.5985437, 0.045243785, 0.997498, 0.054322805, 0.60078335, 0.016276307, -0.7992462, 97.060425, -1.6836336, -89.71417)
+use_collision = true
+size = Vector3(0.2, 4, 20)
+material = ExtResource("5_aba12")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Barricades" unique_id=103291774]
+transform = Transform3D(-0.43562645, 0.10967544, 0.89342076, 0.11226978, 0.9914189, -0.06696349, -0.8930985, 0.07113311, -0.4442016, 82.3593, -0.18304968, -93.34835)
+use_collision = true
+size = Vector3(0.2, 4, 20)
+material = ExtResource("5_aba12")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Barricades" unique_id=2128749487]
+transform = Transform3D(-0.49539414, 0.056761272, 0.86681163, 0.12543374, 0.99207926, 0.0067229234, -0.8595643, 0.11205798, -0.49859002, 147.93985, -7.267907, -91.21645)
+use_collision = true
+size = Vector3(0.2, 4, 20)
+material = ExtResource("5_aba12")
+
+[node name="Filter" type="Node3D" parent="Barricades" unique_id=560637407]
+transform = Transform3D(-0.9876227, 0, 0.15684825, 0, 1, 0, -0.15684825, 0, -0.9876227, 177.43262, -9.323326, 33.951393)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Barricades/Filter" unique_id=1629561250]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 0, 0, -11)
+use_collision = true
+size = Vector3(0.2, 4, 20)
+material = ExtResource("5_aba12")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Barricades/Filter" unique_id=261217231]
+transform = Transform3D(0.29725823, 0, 0.9547971, 0, 1, 0, -0.9547971, 0, 0.29725823, 18.98609, 0.8309221, 10.523064)
+use_collision = true
+size = Vector3(0.2, 4, 20)
+material = ExtResource("5_aba12")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Barricades/Filter" unique_id=1067803879]
+transform = Transform3D(0.34202015, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, 0.34202015, 0, 0.78331375, 11)
+use_collision = true
+size = Vector3(0.2, 4, 20)
+material = ExtResource("5_aba12")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Barricades/Filter" unique_id=1030449186]
+transform = Transform3D(0.36726433, 0, -0.9301166, 0, 1, 0, 0.9301166, 0, 0.36726433, 18.734945, -0.099191785, -11.360045)
+use_collision = true
+size = Vector3(0.2, 4, 20)
+material = ExtResource("5_aba12")

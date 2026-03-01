@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="RacingCarAI"
-run/main_scene="uid://2f6qwh4aa3xq"
+run/main_scene="uid://ebnof35xdakd"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,6 +21,10 @@ gdscript/warnings/untyped_declaration=1
 gdscript/warnings/inferred_declaration=1
 gdscript/warnings/unsafe_cast=1
 gdscript/warnings/unsafe_call_argument=1
+
+[debug_draw_3d]
+
+settings/addon_root_folder="res://addons/debug_draw_3d"
 
 [display]
 
