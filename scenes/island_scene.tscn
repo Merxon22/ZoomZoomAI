@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://2f6qwh4aa3xq"]
+
+[ext_resource type="PackedScene" uid="uid://1qdyprxixynb" path="res://models/IslandA/Island Landscape.blend" id="1_0kpsk"]
+[ext_resource type="PackedScene" uid="uid://cscjsi4i0subd" path="res://vehicles/player_vehicle/vehicle_base.tscn" id="2_edv0t"]
+[ext_resource type="Script" uid="uid://c0pqpeifeuoia" path="res://camera/third_person_camera.gd" id="3_phnmh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0kpsk"]
+sky_top_color = Color(0.23789483, 0.46333736, 0.6792527, 1)
+sky_horizon_color = Color(0.53333336, 0.6784314, 0.7607843, 1)
+ground_horizon_color = Color(0.53333336, 0.6784314, 0.7607843, 1)
+
+[sub_resource type="Sky" id="Sky_edv0t"]
+sky_material = SubResource("ProceduralSkyMaterial_0kpsk")
+
+[sub_resource type="Environment" id="Environment_0kpsk"]
+background_mode = 2
+sky = SubResource("Sky_edv0t")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_phnmh"]
+radius = 0.1
+
+[node name="IslandScene" type="Node3D" unique_id=501782583]
+
+[node name="Island Landscape" parent="." unique_id=151270693 instance=ExtResource("1_0kpsk")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=988963961]
+transform = Transform3D(0.9479686, -0.29939714, 0.108244345, 0, 0.3400021, 0.9404247, -0.31836376, -0.8914931, 0.3223113, 0, 265.752, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=495142122]
+environment = SubResource("Environment_0kpsk")
+
+[node name="kamaro_body" parent="." unique_id=1412194698 instance=ExtResource("2_edv0t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.19352591, 5.0622854, -36.549133)
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.2, 0)
+engine_power = 3000.0
+brake_force = 50.0
+max_forward_speed = 225.0
+upright_torque = 3000.0
+
+[node name="ThirdPersonCamera" type="Node3D" parent="." unique_id=814534037 node_paths=PackedStringArray("_spring_arm", "_tracking_vehicle")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.19352591, 5.0622854, -36.549133)
+script = ExtResource("3_phnmh")
+_spring_arm = NodePath("SpringArm3D")
+mouse_sensitivity = 0.01
+max_spring_length = 40.0
+_tracking_vehicle = NodePath("../kamaro_body")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="ThirdPersonCamera" unique_id=1070374646]
+collision_mask = 5
+shape = SubResource("SphereShape3D_phnmh")
+spring_length = 20.0
+
+[node name="Camera3D" type="Camera3D" parent="ThirdPersonCamera/SpringArm3D" unique_id=1449538871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+fov = 45.0
+near = 0.1
+far = 2000.0
+
+[node name="Obstacles" type="Node3D" parent="." unique_id=464412933]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Obstacles" unique_id=742934710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.637926, 4.091097, 11.246803)
+use_collision = true
+radius = 2.0
+height = 4.0
+sides = 16
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Obstacles" unique_id=1904962235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.884888, 4.0871487, -18.146124)
+use_collision = true
+radius = 2.0
+height = 4.0
+sides = 16
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Obstacles" unique_id=840013212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.146716, 4.094841, -19.745953)
+use_collision = true
+radius = 2.0
+height = 4.0
+sides = 16
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Obstacles" unique_id=1565892736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.685562, 4.084271, 5.119943)
+use_collision = true
+size = Vector3(10, 4, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Obstacles" unique_id=512343057]
+transform = Transform3D(0.34444624, 0, 0.93880606, 0, 1, 0, -0.93880606, 0, 0.34444624, -2.1662946, 4.08354, -3.512684)
+use_collision = true
+size = Vector3(10, 4, 1)

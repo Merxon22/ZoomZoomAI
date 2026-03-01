@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b0lrvpnojs4g4"]
+
+[ext_resource type="Shader" uid="uid://c6bsx3tt2koen" path="res://shaders/low_poly_terrain_shader.gdshader" id="1_rbg5o"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_rbg5o")
+shader_parameter/slope_threshold = 0.75
+shader_parameter/plateau_color = Color(0.52572095, 0.57496583, 0.25107414, 1)
+shader_parameter/cliff_color = Color(0.5490063, 0.31890225, 0.20242646, 1)
+shader_parameter/sand_height = 1.0
+shader_parameter/sand_color = Color(0.882325, 0.7241405, 0.41304597, 1)

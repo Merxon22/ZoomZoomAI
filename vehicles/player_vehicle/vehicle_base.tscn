@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cscjsi4i0subd"]
+
+[ext_resource type="PackedScene" uid="uid://p3yvcsrkxxg3" path="res://models/lowpoly_cars_free/customized_models/kamaro_body.glb" id="1_v5jur"]
+[ext_resource type="PackedScene" uid="uid://mimtkh8vagkj" path="res://vehicles/player_vehicle/wheel.tscn" id="2_6hxaj"]
+[ext_resource type="Script" uid="uid://c5cg486c1rp5e" path="res://scripts/vehicle_controller.gd" id="2_apw48"]
+[ext_resource type="Script" uid="uid://2to4wkqmnsa1" path="res://lidar/lidar.gd" id="4_soyy4"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_apw48"]
+points = PackedVector3Array(1.0438293, 0.88876736, 0.65547025, 1.0438293, 0.73419917, 0.65547025, -0.88822085, 0.115926206, 2.1239293, -0.58568054, 1.0624809, -1.0827341, 0.88920814, 0.115926206, -1.8946034, 0.7343827, 0.038702607, 2.0464635, -0.03811059, 0.73419917, 2.2009108, 0.8117954, 0.73419917, -2.5128765, -0.8108081, 0.73419917, -2.5128765, -1.042842, 0.88876736, 0.65547025, 0.5067401, 1.1199657, -0.117249966, -0.88822085, 0.115926206, -1.8946034, 0.9664166, 0.115926206, 1.968998, -0.72702694, 0.2331693, -2.3349519, -0.71864617, 0.0315923, -1.0077592, -0.49410263, 1.107531, 0.14649339, 0.65717417, 0.6568545, 2.1239293, 0.03469118, 1.1273276, -1.0753976, -0.8108081, 0.6568545, 1.968998, 0.71957546, 0.031636473, -1.0076874, -0.7333954, 0.038702607, 2.0464635, 0.9664166, 0.27049443, -1.8946034, -0.9654293, 0.27049443, -1.8946034, -0.9654293, 0.115926206, 1.968998, 0.7280042, 0.23317407, -2.3349214, -0.03811059, 0.81142277, -2.590342, 0.5865775, 1.0624065, -1.0825853, 0.49502602, 1.1074628, 0.14645931, 0.1797305, 0.14858486, 2.1816626, 0.7278738, 0.025312532, 0.9913869, -0.10253427, 0.029610319, -1.2857747, 0.8117954, 0.6568545, 1.968998)
+
+[sub_resource type="Curve" id="Curve_apw48"]
+_data = [Vector2(0.29457363, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_soyy4"]
+width = 64
+curve = SubResource("Curve_apw48")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bxnom"]
+direction = Vector3(0, 0.2, -1)
+spread = 30.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.0
+gravity = Vector3(0, 1, 0)
+scale_curve = SubResource("CurveTexture_soyy4")
+turbulence_enabled = true
+turbulence_noise_strength = 0.1
+turbulence_noise_scale = 1.0
+turbulence_noise_speed = Vector3(1, 2, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_im0pc"]
+albedo_color = Color(0.30332017, 0.19459191, 0.136599, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_dvc1g"]
+material = SubResource("StandardMaterial3D_im0pc")
+radius = 0.1
+height = 0.2
+
+[node name="kamaro_body" unique_id=1412194698 node_paths=PackedStringArray("exhaust_particle_system") instance=ExtResource("1_v5jur")]
+collision_layer = 2
+mass = 1500.0
+script = ExtResource("2_apw48")
+max_wheel_steer = 0.7853981633974483
+engine_power = 5000.0
+brake_force = 200.0
+upright_torque = 20000.0
+exhaust_particle_system = NodePath("ExhuastParticles")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1481415742]
+shape = SubResource("ConvexPolygonShape3D_apw48")
+
+[node name="kamaro_wheel" parent="." index="2" unique_id=598255969 instance=ExtResource("2_6hxaj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.1342409, 1.5)
+use_as_steering = true
+
+[node name="kamaro_wheel2" parent="." index="3" unique_id=275950489 instance=ExtResource("2_6hxaj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.1342409, 1.5)
+use_as_steering = true
+
+[node name="kamaro_wheel3" parent="." index="4" unique_id=1227965121 instance=ExtResource("2_6hxaj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77, 0.1342409, -1.4455876)
+
+[node name="kamaro_wheel4" parent="." index="5" unique_id=1506652658 instance=ExtResource("2_6hxaj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.1342409, -1.4455876)
+
+[node name="ExhuastParticles" type="GPUParticles3D" parent="." index="6" unique_id=1829911080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42747205, 0.102728054, -2.363132)
+amount = 50
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_bxnom")
+draw_pass_1 = SubResource("SphereMesh_dvc1g")
+
+[node name="Lidar" type="Node3D" parent="." index="7" unique_id=1075006993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2899055, 0)
+script = ExtResource("4_soyy4")
