@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dnsnb37hbny21"]
+
+[resource]
+shading_mode = 0
+albedo_color = Color(0, 0.56078434, 1, 1)
+billboard_mode = 1

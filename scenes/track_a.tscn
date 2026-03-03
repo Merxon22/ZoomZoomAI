@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://ebnof35xdakd"]
 
+[ext_resource type="Script" uid="uid://y1wfvgof0g6r" path="res://scripts/game_manager.gd" id="1_6a73h"]
 [ext_resource type="PackedScene" uid="uid://d0j5jxnaon3el" path="res://models/TrackA/TrackA.blend" id="1_xrwta"]
 [ext_resource type="PackedScene" uid="uid://cscjsi4i0subd" path="res://vehicles/player_vehicle/vehicle_base.tscn" id="2_i5thi"]
 [ext_resource type="Texture2D" uid="uid://tpuivfuaccnm" path="res://textures/checkerboard.png" id="2_seuoh"]
 [ext_resource type="PackedScene" uid="uid://dgn8hn1mnmxty" path="res://camera/third_person_camera.tscn" id="3_kl1xs"]
 [ext_resource type="Material" uid="uid://cqmflrkj8cff3" path="res://materials/warning_block_mat.tres" id="4_23tsm"]
 [ext_resource type="Material" uid="uid://lyrq7537lgw4" path="res://materials/warning_barricade.tres" id="5_aba12"]
+[ext_resource type="PackedScene" uid="uid://clmwwa0arqltl" path="res://scenes/checkpoint_prefab.tscn" id="7_iuiys"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xrwta"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -27,7 +29,9 @@ size = Vector3(10, 1, 28)
 albedo_texture = ExtResource("2_seuoh")
 uv1_scale = Vector3(8, 16, 1)
 
-[node name="TrackAScene" type="Node3D" unique_id=262385687]
+[node name="TrackAScene" type="Node3D" unique_id=262385687 node_paths=PackedStringArray("start_button")]
+script = ExtResource("1_6a73h")
+start_button = NodePath("MainUI/StartButton")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1312561836]
 environment = SubResource("Environment_kl1xs")
@@ -36,7 +40,10 @@ environment = SubResource("Environment_kl1xs")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="TrackA" parent="." unique_id=1305429019 instance=ExtResource("1_xrwta")]
+[node name="TrackA" parent="." unique_id=1594449320 instance=ExtResource("1_xrwta")]
+metadata/_edit_lock_ = true
+
+[node name="StaticBody3D" parent="TrackA/RoadSegment" parent_id_path=PackedInt32Array(1594449320, 675623408) index="0" unique_id=1735523064 groups=["terrain"]]
 
 [node name="StartingLine" type="MeshInstance3D" parent="TrackA" unique_id=249341968]
 transform = Transform3D(1, 0, 0, 0, 0.9998766, 0.015707318, 0, -0.015707318, 0.9998766, -15.884048, -11.099862, 154.8251)
@@ -44,7 +51,7 @@ mesh = SubResource("BoxMesh_iuiys")
 surface_material_override/0 = SubResource("StandardMaterial3D_6a73h")
 
 [node name="kamaro_body" parent="." unique_id=1412194698 instance=ExtResource("2_i5thi")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.795239, -10.706494, 155.17967)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18.633692, -10.470723, 155.2616)
 metadata/_edit_group_ = true
 
 [node name="ThirdPersonCamera" parent="." unique_id=1990453678 node_paths=PackedStringArray("_tracking_vehicle") instance=ExtResource("3_kl1xs")]
@@ -53,7 +60,7 @@ _tracking_vehicle = NodePath("../kamaro_body")
 
 [node name="Barricades" type="Node3D" parent="." unique_id=1596155031]
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Barricades" unique_id=744162623]
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Barricades" unique_id=744162623 groups=["terrain"]]
 transform = Transform3D(1, 0, 0, 0, 0.9294098, -0.36904934, 0, 0.36904934, 0.9294098, -45.90266, 16.379333, 5.1240954)
 use_collision = true
 radius = 4.0
@@ -61,7 +68,7 @@ height = 6.0
 sides = 16
 material = ExtResource("4_23tsm")
 
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Barricades" unique_id=1558494205]
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Barricades" unique_id=1558494205 groups=["terrain"]]
 transform = Transform3D(0.9963244, 0.085660376, 0, -0.085660376, 0.9963244, 0, 0, 0, 1, -48.130768, -7.9119997, 86.53702)
 use_collision = true
 radius = 4.0
@@ -69,7 +76,7 @@ height = 6.0
 sides = 16
 material = ExtResource("4_23tsm")
 
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Barricades" unique_id=1898747417]
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Barricades" unique_id=1898747417 groups=["terrain"]]
 transform = Transform3D(0.95863116, 0, 0.28465134, 0, 1, 0, -0.28465134, 0, 0.95863116, -38.60388, 13.446173, -114.70289)
 use_collision = true
 radius = 4.0
@@ -77,7 +84,7 @@ height = 6.0
 sides = 16
 material = ExtResource("4_23tsm")
 
-[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Barricades" unique_id=2021817145]
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Barricades" unique_id=2021817145 groups=["terrain"]]
 transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 146.03809, -7.568177, 30.046444)
 use_collision = true
 radius = 4.0
@@ -85,25 +92,25 @@ height = 6.0
 sides = 16
 material = ExtResource("4_23tsm")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Barricades" unique_id=733470716]
+[node name="CSGBox3D3" type="CSGBox3D" parent="Barricades" unique_id=733470716 groups=["terrain"]]
 transform = Transform3D(-0.8447297, 0.06116094, -0.53168666, 3.7252903e-09, 0.9934488, 0.11427828, 0.53519285, 0.09653429, -0.83919567, 134.07918, -6.1358676, -94.53724)
 use_collision = true
 size = Vector3(0.2, 4, 20)
 material = ExtResource("5_aba12")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="Barricades" unique_id=81861521]
+[node name="CSGBox3D6" type="CSGBox3D" parent="Barricades" unique_id=81861521 groups=["terrain"]]
 transform = Transform3D(-0.7981306, 0.06879716, -0.5985437, 0.045243785, 0.997498, 0.054322805, 0.60078335, 0.016276307, -0.7992462, 97.060425, -1.6836336, -89.71417)
 use_collision = true
 size = Vector3(0.2, 4, 20)
 material = ExtResource("5_aba12")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Barricades" unique_id=103291774]
+[node name="CSGBox3D4" type="CSGBox3D" parent="Barricades" unique_id=103291774 groups=["terrain"]]
 transform = Transform3D(-0.43562645, 0.10967544, 0.89342076, 0.11226978, 0.9914189, -0.06696349, -0.8930985, 0.07113311, -0.4442016, 82.3593, -0.18304968, -93.34835)
 use_collision = true
 size = Vector3(0.2, 4, 20)
 material = ExtResource("5_aba12")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="Barricades" unique_id=2128749487]
+[node name="CSGBox3D5" type="CSGBox3D" parent="Barricades" unique_id=2128749487 groups=["terrain"]]
 transform = Transform3D(-0.49539414, 0.056761272, 0.86681163, 0.12543374, 0.99207926, 0.0067229234, -0.8595643, 0.11205798, -0.49859002, 147.93985, -7.267907, -91.21645)
 use_collision = true
 size = Vector3(0.2, 4, 20)
@@ -112,26 +119,135 @@ material = ExtResource("5_aba12")
 [node name="Filter" type="Node3D" parent="Barricades" unique_id=560637407]
 transform = Transform3D(-0.9876227, 0, 0.15684825, 0, 1, 0, -0.15684825, 0, -0.9876227, 177.43262, -9.323326, 33.951393)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Barricades/Filter" unique_id=1629561250]
+[node name="CSGBox3D" type="CSGBox3D" parent="Barricades/Filter" unique_id=1629561250 groups=["terrain"]]
 transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 0, 0, -11)
 use_collision = true
 size = Vector3(0.2, 4, 20)
 material = ExtResource("5_aba12")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Barricades/Filter" unique_id=261217231]
+[node name="CSGBox3D3" type="CSGBox3D" parent="Barricades/Filter" unique_id=261217231 groups=["terrain"]]
 transform = Transform3D(0.29725823, 0, 0.9547971, 0, 1, 0, -0.9547971, 0, 0.29725823, 18.98609, 0.8309221, 10.523064)
 use_collision = true
 size = Vector3(0.2, 4, 20)
 material = ExtResource("5_aba12")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Barricades/Filter" unique_id=1067803879]
+[node name="CSGBox3D2" type="CSGBox3D" parent="Barricades/Filter" unique_id=1067803879 groups=["terrain"]]
 transform = Transform3D(0.34202015, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, 0.34202015, 0, 0.78331375, 11)
 use_collision = true
 size = Vector3(0.2, 4, 20)
 material = ExtResource("5_aba12")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Barricades/Filter" unique_id=1030449186]
+[node name="CSGBox3D4" type="CSGBox3D" parent="Barricades/Filter" unique_id=1030449186 groups=["terrain"]]
 transform = Transform3D(0.36726433, 0, -0.9301166, 0, 1, 0, 0.9301166, 0, 0.36726433, 18.734945, -0.099191785, -11.360045)
 use_collision = true
 size = Vector3(0.2, 4, 20)
 material = ExtResource("5_aba12")
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=1387819661]
+
+[node name="Checkpoint" parent="Checkpoints" unique_id=2899698 instance=ExtResource("7_iuiys")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.918915, -11.101519, 154.86546)
+
+[node name="Checkpoint2" parent="Checkpoints" unique_id=1687353481 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -117.57411, -11.594689, 142.15034)
+
+[node name="Checkpoint3" parent="Checkpoints" unique_id=1372802028 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 0, -138.06773, -11.053973, 89.4762)
+
+[node name="Checkpoint4" parent="Checkpoints" unique_id=1608889192 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 0, -138.06773, -5.7131414, 35.087875)
+
+[node name="Checkpoint5" parent="Checkpoints" unique_id=542634144 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 0, -138.06773, 1.1600618, -17.587048)
+
+[node name="Checkpoint6" parent="Checkpoints" unique_id=241957736 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 0, -138.06773, 7.186198, -57.295963)
+
+[node name="Checkpoint7" parent="Checkpoints" unique_id=126120023 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071067, -118.72, 10.626269, -97.78153)
+
+[node name="Checkpoint8" parent="Checkpoints" unique_id=1295860457 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.9999999, 0, 0, 0, 1, 0, 0, 0, -0.9999999, -77.20453, 10.994609, -115.006645)
+
+[node name="Checkpoint9" parent="Checkpoints" unique_id=1591681161 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.9974144, 0, 0.07186302, 0, 1, 0, -0.07186302, 0, -0.9974144, -5.6441793, 8.161384, -113.33566)
+
+[node name="Checkpoint10" parent="Checkpoints" unique_id=1377866198 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.97449154, 0, 0.22442381, 0, 1, 0, -0.22442381, 0, -0.97449154, 58.802742, 1.1933355, -105.605736)
+
+[node name="Checkpoint11" parent="Checkpoints" unique_id=1257342149 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.9624835, 0, 0.27133963, 0, 1, 0, -0.27133963, 0, -0.9624835, 113.55868, -5.867899, -93.50032)
+
+[node name="Checkpoint12" parent="Checkpoints" unique_id=375189283 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.9467784, 0, 0.3218856, 0, 1, 0, -0.3218856, 0, -0.9467784, 159.45879, -10.079945, -78.6416)
+
+[node name="Checkpoint13" parent="Checkpoints" unique_id=1240691868 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.8967645, 0, 0.44250774, 0, 1, 0, -0.44250774, 0, -0.8967645, 210.90588, -10.686842, -58.109085)
+
+[node name="Checkpoint14" parent="Checkpoints" unique_id=2058533990 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.32097664, 0, 0.947087, 0, 1, 0, -0.947087, 0, -0.32097664, 248.7607, -10.692041, -24.640026)
+
+[node name="Checkpoint15" parent="Checkpoints" unique_id=2076426703 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0.9664478, 0, 0.25686288, 0, 1, 0, -0.25686288, 0, 0.9664478, 222.7433, -10.686091, 31.197336)
+
+[node name="Checkpoint16" parent="Checkpoints" unique_id=1586598264 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0.95059156, 0, -0.31044418, 0, 1, 0, 0.31044418, 0, 0.95059156, 128.87988, -10.6858635, 24.45804)
+
+[node name="Checkpoint17" parent="Checkpoints" unique_id=1999887988 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0.87873375, 0, -0.47731215, 0, 1, 0, 0.47731215, 0, 0.87873375, 49.475616, -10.68076, -11.699263)
+
+[node name="Checkpoint18" parent="Checkpoints" unique_id=381687381 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0.7522308, 0, -0.65889955, 0, 1, 0, 0.65889955, 0, 0.7522308, -17.383348, -10.692199, -61.935276)
+
+[node name="Checkpoint19" parent="Checkpoints" unique_id=400337339 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.00935474, 0, 0.99995613, 0, 1, 0, -0.99995613, 0, -0.00935474, -67.19812, -10.7049465, -42.054047)
+
+[node name="Checkpoint20" parent="Checkpoints" unique_id=1392498058 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.20864563, 0, 0.9779912, 0, 1, 0, -0.9779912, 0, -0.20864563, -53.145077, -10.686848, 40.63133)
+
+[node name="Checkpoint21" parent="Checkpoints" unique_id=931799649 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0.28777844, 0.03106767, 0.9571929, 0, 0.9994737, -0.032439973, -0.9576969, 0.009335527, 0.28762698, -49.465717, -10.891488, 102.55212)
+
+[node name="Checkpoint22" parent="Checkpoints" unique_id=954912994 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0.9748468, 0.02043224, -0.22193731, 9.313226e-10, 0.99578893, 0.0916754, 0.22287585, -0.0893695, 0.97074157, -85.1103, -5.89714, 123.353)
+
+[node name="Checkpoint23" parent="Checkpoints" unique_id=1023809444 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.009075597, 0.28940415, -0.9571639, 0, 0.9572034, 0.28941604, 0.9999587, 0.002626624, -0.008687193, -108.16199, 0.17676967, 96.2881)
+
+[node name="Checkpoint24" parent="Checkpoints" unique_id=518936374 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.009075597, 0.28940415, -0.9571639, 0, 0.9572034, 0.28941604, 0.9999587, 0.002626624, -0.008687193, -108.742546, 9.868814, 52.125748)
+
+[node name="Checkpoint25" parent="Checkpoints" unique_id=2044813656 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9367211, -0.35007653, 0, 0.3500766, 0.9367209, -74.52618, 13.8471775, 4.9986415)
+
+[node name="Checkpoint26" parent="Checkpoints" unique_id=1613499299 instance=ExtResource("7_iuiys")]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9367211, -0.35007653, 0, 0.3500766, 0.9367209, -3.877081, 11.578706, 4.550056)
+
+[node name="Checkpoint27" parent="Checkpoints" unique_id=1126591361 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-4.3711385e-08, -0.02980581, -0.9995555, 0, 0.9995557, -0.029805804, 0.9999999, -1.3028533e-09, -4.3691962e-08, 71.549, -11.139422, 75.081024)
+
+[node name="Checkpoint28" parent="Checkpoints" unique_id=550026062 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.5, 0, -0.8660252, 0, 1, 0, 0.86602527, 0, -0.49999994, 61.082317, -10.683588, 122.07596)
+
+[node name="Checkpoint29" parent="Checkpoints" unique_id=621659533 instance=ExtResource("7_iuiys")]
+transform = Transform3D(-0.99999994, 0, 8.940697e-08, 0, 1, 0, -1.1920929e-07, 0, -0.9999998, -11.462086, -10.683588, 154.64821)
+is_final_checkpoint = true
+
+[node name="MainUI" type="CanvasLayer" parent="." unique_id=1330956498]
+
+[node name="StartButton" type="Button" parent="MainUI" unique_id=1728653487]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -26.5
+offset_right = 46.0
+offset_bottom = 26.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Start Race"
+
+[editable path="TrackA"]

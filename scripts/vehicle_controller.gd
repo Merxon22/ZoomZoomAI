@@ -24,6 +24,8 @@ var kmh_velocity: float:
 @export_category('Misc')
 @export var _engine_sound_player: AudioStreamPlayer3D
 @export var exhaust_particle_system: GPUParticles3D
+@export var _status_text_mesh_instance: MeshInstance3D
+var _status_text_mesh: TextMesh
 
 ## Current player input
 var _control_input: Vector2
@@ -31,11 +33,31 @@ var _control_input: Vector2
 # Prevent freezing in the start of the game
 var prevent_physics_freeze_till_msec: float = 5000
 
+## Keep track of checkpoints already scored to prevent multiple scoring from the same checkpoint
+var _current_checkpoint_idx: int = 0
+var _total_reward: float = 0
+var _total_punishment: float = 0
+var _finished_laps: int = 0
+var _last_checkpoint_touch_time: float = 0
+## List of checkpoints that have given punishment for being touched in the wrong order. Keep track to prevent duplicated punishment[br]
+## Will be cleared whenever a new reward is given, so that if the player touches the same wrong checkpoint again after touching the correct one, they will be punished again.
+var _punished_checkpoints: Array = []
+
+var _last_terrain_collision_time: float = 0		## Prevent too frequent punishment when colliding with terrain
+
 #region Built-in Func
+
+func _ready() -> void:
+	_status_text_mesh = _status_text_mesh_instance.mesh	
+	GameManager.instance.race_start.connect(_on_race_start)
+
+	body_entered.connect(_on_body_entered)
+	freeze = true
 
 func _process(_delta: float) -> void:
 	if _engine_sound_player:
 		_engine_sound_player.pitch_scale = remap(absf(kmh_velocity), 0, max_forward_speed, 1.0, 2.0)
+	_status_text_mesh.text = str(floori(kmh_velocity)) + ' km/h, Laps: ' + str(_finished_laps) + '\nReward: ' + str(round(_total_reward * 100) / 100) + ', Punishment: ' + str(round(_total_punishment * 100) / 100)
 
 func _physics_process(delta: float) -> void:
 	_control_input = Input.get_vector('right', 'left', 'backward', 'forward')
@@ -71,6 +93,61 @@ func _physics_process(delta: float) -> void:
 	if exhaust_particle_system:
 		var target_exhaust_amount_ratio: float = (0.25 if _control_input.y == 0 else 1.0)
 		exhaust_particle_system.amount_ratio = lerp(exhaust_particle_system.amount_ratio, target_exhaust_amount_ratio, delta * 5)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.keycode == KEY_BACKSPACE and event.pressed and not event.echo:
+			_status_text_mesh_instance.visible = !_status_text_mesh_instance.visible
+
+#endregion
+
+#region Checkpoint Scoring
+func on_touch_checkpoint(checkpoint: Checkpoint) -> void:
+	if checkpoint._checkpoint_idx == _current_checkpoint_idx:
+		# If the next checkpoint is correctedly touched, give reward
+		var time_since_last_checkpoint_touch: float = Time.get_ticks_msec() - _last_checkpoint_touch_time
+		var max_time_reward: float = 1
+		var time_reward: float = remap(time_since_last_checkpoint_touch, 0, 10000, max_time_reward, 0) # More reward for touching the next checkpoint faster
+		time_reward = clampf(time_reward, 0, max_time_reward)
+		print('Time since last checkpoint: ' + str(time_since_last_checkpoint_touch) + ' ms, time reward: ' + str(time_reward))
+		
+		perform_reward(1 + time_reward)
+		_current_checkpoint_idx += 1
+		_last_checkpoint_touch_time = Time.get_ticks_msec()
+		_punished_checkpoints.clear() # Clear punished checkpoints so that the player can be punished again for touching wrong checkpoints after touching the correct one
+
+		if checkpoint.is_final_checkpoint:
+			# If it's the final checkpoint, also count lap finish and reset checkpoint index
+			_current_checkpoint_idx = 0
+			_finished_laps += 1
+
+	elif not _punished_checkpoints.has(checkpoint):
+		# If the touched checkpoint is not the next one (Likely means the car is driving in the negative direction), give punishment
+		if not _punished_checkpoints.has(checkpoint):
+			perform_punishment(5 if checkpoint.is_final_checkpoint else 1)
+			_punished_checkpoints.append(checkpoint)
+
+func perform_reward(reward_amount: float) -> void:
+	_total_reward += reward_amount
+
+func perform_punishment(punishment_amount: float) -> void:
+	_total_punishment += punishment_amount
+
+func _on_race_start() -> void:
+	# Reset all scoring and progress when a new race starts
+	_current_checkpoint_idx = 0
+	_total_reward = 0
+	_total_punishment = 0
+	_finished_laps = 0
+	_last_checkpoint_touch_time = Time.get_ticks_msec()
+	_punished_checkpoints.clear()
+
+	freeze = false
+
+func _on_body_entered(body: Node) -> void:
+	if body.is_in_group('terrain') and Time.get_ticks_msec() - _last_terrain_collision_time > 500:		# Prevent too frequent punishment when colliding with terrain
+		perform_punishment(1)
+		_last_terrain_collision_time = Time.get_ticks_msec()
 
 #endregion
 
