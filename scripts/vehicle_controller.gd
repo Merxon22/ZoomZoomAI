@@ -1,16 +1,17 @@
+@abstract
 class_name VehicleController
 extends VehicleBody3D
 
 @export_category('Vehicle Control Parameters')
-@export_range(0, 90, 0.01, 'radians_as_degrees') var max_wheel_steer: float = 0.9
-@export_custom(PROPERTY_HINT_NONE, 'suffix:kg·m/s²') var engine_power: float = 300
-@export_custom(PROPERTY_HINT_NONE, 'suffix:kg·m/s²') var brake_force: float = 100
-@export_custom(PROPERTY_HINT_NONE, 'suffix:km/h') var max_forward_speed: float = 100
-@export_custom(PROPERTY_HINT_NONE, 'suffix:km/h') var max_reverse_speed: float = -30
+@export_range(0, 90, 0.01, 'radians_as_degrees') var max_wheel_steer: float = PI / 4
+@export_custom(PROPERTY_HINT_NONE, 'suffix:kg·m/s²') var engine_power: float = 200
+@export_custom(PROPERTY_HINT_NONE, 'suffix:kg·m/s²') var brake_force: float = 1
+@export_custom(PROPERTY_HINT_NONE, 'suffix:km/h') var max_forward_speed: float = 225
+@export_custom(PROPERTY_HINT_NONE, 'suffix:km/h') var max_reverse_speed: float = -100
 ## Force pushing the vehicle downwards to improve wheel contact with the ground
-@export_custom(PROPERTY_HINT_NONE, 'suffix:N') var downward_force: float = 10000
+@export_custom(PROPERTY_HINT_NONE, 'suffix:N') var downward_force: float = 300
 ## Torque applied to upright the vehicle when tilted
-@export_custom(PROPERTY_HINT_NONE, 'suffix:N·m') var upright_torque: float = 10000
+@export_custom(PROPERTY_HINT_NONE, 'suffix:N·m') var upright_torque: float = 3000
 var is_reversing: bool:
 	get:
 		return (linear_velocity.dot(transform.basis.z) + 0.5) < 0
@@ -27,7 +28,7 @@ var kmh_velocity: float:
 @export var _status_text_mesh_instance: MeshInstance3D
 var _status_text_mesh: TextMesh
 
-## Current player input
+## Current input (either from player or AI)
 var _control_input: Vector2
 
 # Prevent freezing in the start of the game
@@ -42,8 +43,9 @@ var _last_checkpoint_touch_time: float = 0
 ## List of checkpoints that have given punishment for being touched in the wrong order. Keep track to prevent duplicated punishment[br]
 ## Will be cleared whenever a new reward is given, so that if the player touches the same wrong checkpoint again after touching the correct one, they will be punished again.
 var _punished_checkpoints: Array = []
-
 var _last_terrain_collision_time: float = 0		## Prevent too frequent punishment when colliding with terrain
+var _lidar: Lidar
+var _direction_reward_timer: Timer
 
 #region Built-in Func
 
@@ -54,13 +56,27 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	freeze = true
 
+	_lidar = NodeUtils.find_child_of_type_recursive(self, Lidar)
+
+	_direction_reward_timer = Timer.new()
+	_direction_reward_timer.wait_time = 1
+	_direction_reward_timer.one_shot = false
+	_direction_reward_timer.autostart = true
+	add_child(_direction_reward_timer)
+	_direction_reward_timer.timeout.connect(_calculate_direction_reward)
+
 func _process(_delta: float) -> void:
 	if _engine_sound_player:
 		_engine_sound_player.pitch_scale = remap(absf(kmh_velocity), 0, max_forward_speed, 1.0, 2.0)
-	_status_text_mesh.text = str(floori(kmh_velocity)) + ' km/h, Laps: ' + str(_finished_laps) + '\nReward: ' + str(round(_total_reward * 100) / 100) + ', Punishment: ' + str(round(_total_punishment * 100) / 100)
+	_status_text_mesh.text = str(floori(kmh_velocity)) + ' km/h, Laps: ' + str(_finished_laps) + '\nReward: ' + str(round(_total_reward * 100) / 100) + '\nPunishment: ' + str(round(_total_punishment * 100) / 100)
+
+@abstract
+## An abstract function that must be implemented by child classes[br]
+## Will be called in every physics frame to get the current control input for the vehicle, where x is the steering input (-1 for full left, 1 for full right) and y is the throttle input (-1 for full reverse, 0 for no throttle, 1 for full forward)
+func get_control_input() -> Vector2
 
 func _physics_process(delta: float) -> void:
-	_control_input = Input.get_vector('right', 'left', 'backward', 'forward')
+	_control_input = get_control_input()
 
 	var supposed_forward_vector: Vector3 = transform.basis.z if _control_input.y >= 0 else -transform.basis.z	
 	# If no input on the throttle, or the vehicle is moving to the direction opposite to input, apply brake
@@ -70,7 +86,7 @@ func _physics_process(delta: float) -> void:
 		brake = 0
 
 	# Smoothly adjust steering based on speed (less steering at higher speeds)
-	steering = move_toward(steering, _control_input.x * max_wheel_steer * maxf(1 - kmh_velocity / 120, 0.2), delta * 5)
+	steering = move_toward(steering, - _control_input.x * max_wheel_steer * maxf(1 - kmh_velocity / 120, 0.2), delta * 5)
 
 	# Only apply engine force if below max speed and fuel is available
 	if max_reverse_speed + 0.5 < kmh_velocity and kmh_velocity < max_forward_speed + 0.5:
@@ -81,7 +97,7 @@ func _physics_process(delta: float) -> void:
 	# Apply torque to align vehicle upright with the ground normal if tilted too much
 	var ground_normal: Vector3 = get_ground_normal()
 	var ground_normal_dot_vehicle_up: float = clampf(ground_normal.dot(global_basis.y), -1, 1)
-	if ground_normal_dot_vehicle_up < 0.94:		# Apply upright torque if the angle difference is more than ~20 degrees
+	if ground_normal_dot_vehicle_up < 0.99:		# Apply upright torque if the angle difference is too big
 		var rotation_axis: Vector3 = global_basis.y.cross(ground_normal)
 		var torque_magnitude: float = remap(ground_normal_dot_vehicle_up, -1, 1, 3, 0) * upright_torque
 		apply_torque(rotation_axis.normalized() * torque_magnitude)
@@ -96,20 +112,23 @@ func _physics_process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
-		if event.keycode == KEY_BACKSPACE and event.pressed and not event.echo:
-			_status_text_mesh_instance.visible = !_status_text_mesh_instance.visible
+		if event.pressed and not event.echo:
+			if (
+				(event.keycode == KEY_EQUAL and is_instance_of(self, AiVehicleController))
+				or (event.keycode == KEY_MINUS and is_instance_of(self, PlayerVehicle))
+				):
+				_status_text_mesh_instance.visible = !_status_text_mesh_instance.visible
 
 #endregion
 
-#region Checkpoint Scoring
+#region Agent
 func on_touch_checkpoint(checkpoint: Checkpoint) -> void:
-	if checkpoint._checkpoint_idx == _current_checkpoint_idx:
+	if checkpoint.checkpoint_idx == _current_checkpoint_idx:
 		# If the next checkpoint is correctedly touched, give reward
 		var time_since_last_checkpoint_touch: float = Time.get_ticks_msec() - _last_checkpoint_touch_time
 		var max_time_reward: float = 1
 		var time_reward: float = remap(time_since_last_checkpoint_touch, 0, 10000, max_time_reward, 0) # More reward for touching the next checkpoint faster
 		time_reward = clampf(time_reward, 0, max_time_reward)
-		print('Time since last checkpoint: ' + str(time_since_last_checkpoint_touch) + ' ms, time reward: ' + str(time_reward))
 		
 		perform_reward(1 + time_reward)
 		_current_checkpoint_idx += 1
@@ -133,6 +152,24 @@ func perform_reward(reward_amount: float) -> void:
 func perform_punishment(punishment_amount: float) -> void:
 	_total_punishment += punishment_amount
 
+func _on_body_entered(body: Node) -> void:
+	if body.is_in_group('terrain') and Time.get_ticks_msec() - _last_terrain_collision_time > 500:		# Prevent too frequent punishment when colliding with terrain
+		perform_punishment(1)
+		_last_terrain_collision_time = Time.get_ticks_msec()
+
+## Returns a list of sensor readings
+func get_sensor_readings() -> Array:
+	var lidar_data: Array[float] = _lidar.get_sensor_readings()
+	
+	var next_checkpoint: Checkpoint = GameManager.instance.get_checkpoint(_current_checkpoint_idx)
+	var direction_to_next_checkpoint: Vector3 = to_local(next_checkpoint.global_position).normalized()
+
+	return lidar_data + [direction_to_next_checkpoint.x, direction_to_next_checkpoint.y, direction_to_next_checkpoint.z]
+
+		
+
+#region Race management
+
 func _on_race_start() -> void:
 	# Reset all scoring and progress when a new race starts
 	_current_checkpoint_idx = 0
@@ -144,10 +181,22 @@ func _on_race_start() -> void:
 
 	freeze = false
 
-func _on_body_entered(body: Node) -> void:
-	if body.is_in_group('terrain') and Time.get_ticks_msec() - _last_terrain_collision_time > 500:		# Prevent too frequent punishment when colliding with terrain
-		perform_punishment(1)
-		_last_terrain_collision_time = Time.get_ticks_msec()
+func _calculate_direction_reward() -> void:
+	if not GameManager.instance.race_started:
+		return
+
+	var next_checkpoint: Checkpoint = GameManager.instance.get_checkpoint(_current_checkpoint_idx)
+	var global_direction_to_next_checkpoint: Vector3 = (next_checkpoint.global_position - global_position).normalized()
+	var reward_dot: float = global_direction_to_next_checkpoint.dot(linear_velocity) * 0.05
+
+	# var local_direction_to_next_checkpoint: Vector3 = to_local(next_checkpoint.global_position).normalized()
+	# print('Direction to next checkpoint (local): ', local_direction_to_next_checkpoint)
+
+	# print('Direction reward dot: ' + str(reward_dot))
+	if reward_dot > 0:
+		perform_reward(reward_dot)
+	else:
+		perform_punishment(-reward_dot / 10.0)
 
 #endregion
 

@@ -5,8 +5,9 @@
 [node name="kamaro_wheel" unique_id=598255969 instance=ExtResource("1_oyktl")]
 use_as_traction = true
 wheel_roll_influence = 1.0
-wheel_radius = 0.37
-wheel_rest_length = 0.05
-suspension_stiffness = 30.0
-damping_compression = 10.0
-damping_relaxation = 10.0
+wheel_radius = 0.38
+wheel_rest_length = 0.1
+suspension_stiffness = 50.0
+suspension_max_force = 5000.0
+damping_compression = 3.0
+damping_relaxation = 3.0

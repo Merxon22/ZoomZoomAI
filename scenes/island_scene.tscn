@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://2f6qwh4aa3xq"]
 
 [ext_resource type="PackedScene" uid="uid://1qdyprxixynb" path="res://models/IslandA/Island Landscape.blend" id="1_0kpsk"]
-[ext_resource type="PackedScene" uid="uid://cscjsi4i0subd" path="res://vehicles/player_vehicle/vehicle_base.tscn" id="2_edv0t"]
+[ext_resource type="PackedScene" uid="uid://cscjsi4i0subd" path="res://vehicles/player_vehicle.tscn" id="2_edv0t"]
 [ext_resource type="PackedScene" uid="uid://dgn8hn1mnmxty" path="res://camera/third_person_camera.tscn" id="3_phnmh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0kpsk"]

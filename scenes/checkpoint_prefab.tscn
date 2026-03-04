@@ -6,7 +6,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_6a73h"]
 size = Vector3(1, 14, 28)
 
-[node name="Checkpoint" type="Area3D" unique_id=2899698]
+[node name="Checkpoint" type="Area3D" unique_id=2899698 groups=["Checkpoint"]]
 collision_mask = 2
 script = ExtResource("1_yd60b")
 
