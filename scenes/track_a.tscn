@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://y1wfvgof0g6r" path="res://scripts/game_manager.gd" id="1_6a73h"]
 [ext_resource type="PackedScene" uid="uid://d0j5jxnaon3el" path="res://models/TrackA/TrackA.blend" id="1_xrwta"]
+[ext_resource type="Script" uid="uid://dg3bs15yrfmdl" path="res://scripts/train_control_ui.gd" id="2_c2qfn"]
 [ext_resource type="PackedScene" uid="uid://cscjsi4i0subd" path="res://vehicles/player_vehicle.tscn" id="2_i5thi"]
 [ext_resource type="Texture2D" uid="uid://tpuivfuaccnm" path="res://textures/checkerboard.png" id="2_seuoh"]
 [ext_resource type="PackedScene" uid="uid://dgn8hn1mnmxty" path="res://camera/third_person_camera.tscn" id="3_kl1xs"]
@@ -32,9 +33,11 @@ size = Vector3(21, 1, 28)
 albedo_texture = ExtResource("2_seuoh")
 uv1_scale = Vector3(12, 16, 1)
 
-[node name="TrackAScene" type="Node3D" unique_id=262385687 node_paths=PackedStringArray("start_button")]
+[node name="TrackAScene" type="Node3D" unique_id=262385687 node_paths=PackedStringArray("start_button", "countdown_timer", "countdown_label")]
 script = ExtResource("1_6a73h")
 start_button = NodePath("MainUI/StartButton")
+countdown_timer = NodePath("MainUI/StartTimer")
+countdown_label = NodePath("MainUI/Countdown")
 
 [node name="MainUI" type="CanvasLayer" parent="." unique_id=1330956498]
 
@@ -52,6 +55,90 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 64
 text = "Start Race"
+
+[node name="TrainingControl" type="Control" parent="MainUI" unique_id=1943062385 node_paths=PackedStringArray("_focused_ai_label", "_reset_all_ai_button", "_reset_this_ai_button")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("2_c2qfn")
+_focused_ai_label = NodePath("VBoxContainer/SetCameraFocus/PanelContainer/Label")
+_reset_all_ai_button = NodePath("VBoxContainer/ResetAllAI")
+_reset_this_ai_button = NodePath("VBoxContainer/ResetThisAI")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/TrainingControl" unique_id=744780315]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SetCameraFocus" type="HBoxContainer" parent="MainUI/TrainingControl/VBoxContainer" unique_id=1928744447]
+layout_mode = 2
+
+[node name="Decrement" type="Button" parent="MainUI/TrainingControl/VBoxContainer/SetCameraFocus" unique_id=1268559345]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = " < "
+
+[node name="PanelContainer" type="PanelContainer" parent="MainUI/TrainingControl/VBoxContainer/SetCameraFocus" unique_id=2049152874]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MainUI/TrainingControl/VBoxContainer/SetCameraFocus/PanelContainer" unique_id=1793631833]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Focus: Player"
+horizontal_alignment = 1
+
+[node name="Increment" type="Button" parent="MainUI/TrainingControl/VBoxContainer/SetCameraFocus" unique_id=1590336884]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = " > "
+
+[node name="ResetPlayer" type="Button" parent="MainUI/TrainingControl/VBoxContainer" unique_id=1491068221]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Reset Player"
+
+[node name="ResetAllAI" type="Button" parent="MainUI/TrainingControl/VBoxContainer" unique_id=388118634]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Reset All AI"
+
+[node name="ResetThisAI" type="Button" parent="MainUI/TrainingControl/VBoxContainer" unique_id=1122247714]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Reset This AI"
+
+[node name="StartTimer" type="Timer" parent="MainUI" unique_id=1038437403]
+wait_time = 10.0
+one_shot = true
+
+[node name="Countdown" type="Label" parent="MainUI" unique_id=1237808734]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.5
+offset_top = -351.0
+offset_right = 68.5
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 240
+text = "5"
+
+[node name="AutoStart" type="Label" parent="MainUI/Countdown" unique_id=1720623942]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -102.5
+offset_top = -26.0
+offset_right = 102.5
+offset_bottom = 19.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Auto Start In:"
 
 [node name="Environment" type="Node3D" parent="." unique_id=2077007391]
 
@@ -258,14 +345,19 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -23.
 metadata/_edit_group_ = true
 
 [node name="AiSpawner" type="Node3D" parent="Agents" unique_id=1510795604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.992804, -10.278779, 158.54689)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.992804, -10.278779, 154.79552)
 script = ExtResource("10_kb3um")
 _ai_vehicle_prefab = ExtResource("11_pienw")
 _num_ai_vehicles = 4
-_spwan_angle = Vector3(0, -90, 0)
 
 [node name="Sync" type="Node" parent="Agents/AiSpawner" unique_id=2061115184]
 script = ExtResource("9_eu57m")
 metadata/_custom_type_script = "uid://bl4h1r2dxik8c"
+
+[connection signal="pressed" from="MainUI/TrainingControl/VBoxContainer/SetCameraFocus/Decrement" to="MainUI/TrainingControl" method="_decrement_focus_ai_idx"]
+[connection signal="pressed" from="MainUI/TrainingControl/VBoxContainer/SetCameraFocus/Increment" to="MainUI/TrainingControl" method="_increment_focus_ai_idx"]
+[connection signal="pressed" from="MainUI/TrainingControl/VBoxContainer/ResetPlayer" to="MainUI/TrainingControl" method="_on_reset_player_pressed"]
+[connection signal="pressed" from="MainUI/TrainingControl/VBoxContainer/ResetAllAI" to="MainUI/TrainingControl" method="_on_reset_all_ai_pressed"]
+[connection signal="pressed" from="MainUI/TrainingControl/VBoxContainer/ResetThisAI" to="MainUI/TrainingControl" method="_on_reset_this_ai_pressed"]
 
 [editable path="Environment/TrackA"]

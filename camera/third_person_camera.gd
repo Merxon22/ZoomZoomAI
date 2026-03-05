@@ -115,3 +115,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_target_spring_length = max(_spring_arm.spring_length * (1 - zoom_step), min_spring_length)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
 			_target_spring_length = min(_spring_arm.spring_length * (1 + zoom_step), max_spring_length)
+
+func set_tracking_vehicle(vehicle: VehicleController) -> void:
+	_tracking_vehicle = vehicle

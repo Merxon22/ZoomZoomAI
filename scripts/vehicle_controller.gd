@@ -14,7 +14,7 @@ extends VehicleBody3D
 @export_custom(PROPERTY_HINT_NONE, 'suffix:N·m') var upright_torque: float = 3000
 var is_reversing: bool:
 	get:
-		return (linear_velocity.dot(transform.basis.z) + 0.5) < 0
+		return (linear_velocity.dot(global_transform.basis.z) + 0.5) < 0
 var kmh_velocity: float:
 	get:
 		var vehicle_velocity: Vector3 = linear_velocity
@@ -68,8 +68,12 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _engine_sound_player:
 		_engine_sound_player.pitch_scale = remap(absf(kmh_velocity), 0, max_forward_speed, 1.0, 2.0)
-	_status_text_mesh.text = str(floori(kmh_velocity)) + ' km/h, Laps: ' + str(_finished_laps) + '\nReward: ' + str(round(_total_reward * 100) / 100) + '\nPunishment: ' + str(round(_total_punishment * 100) / 100)
-
+	_status_text_mesh.text = (
+		('Player' if is_instance_of(self, PlayerVehicle) else 'AI ' + str((self as AiVehicleController).ai_idx))+ '\n'
+		+ str(floori(kmh_velocity)) + ' km/h, Laps: ' + str(_finished_laps) + '\n'
+		+ 'Reward: ' + str(round(_total_reward * 100) / 100) + '\n'
+		+ 'Punishment: ' + str(round(_total_punishment * 100) / 100)
+	)
 @abstract
 ## An abstract function that must be implemented by child classes[br]
 ## Will be called in every physics frame to get the current control input for the vehicle, where x is the steering input (-1 for full left, 1 for full right) and y is the throttle input (-1 for full reverse, 0 for no throttle, 1 for full forward)
@@ -189,14 +193,32 @@ func _calculate_direction_reward() -> void:
 	var global_direction_to_next_checkpoint: Vector3 = (next_checkpoint.global_position - global_position).normalized()
 	var reward_dot: float = global_direction_to_next_checkpoint.dot(linear_velocity) * 0.05
 
-	# var local_direction_to_next_checkpoint: Vector3 = to_local(next_checkpoint.global_position).normalized()
-	# print('Direction to next checkpoint (local): ', local_direction_to_next_checkpoint)
-
-	# print('Direction reward dot: ' + str(reward_dot))
 	if reward_dot > 0:
 		perform_reward(reward_dot)
 	else:
-		perform_punishment(-reward_dot / 10.0)
+		perform_punishment(-reward_dot / 5.0)
+
+func reset_vehicle() -> void:
+	# Reset vehicle position, rotation, velocity, and scoring/progress
+	freeze = true
+	TimeUtils.delayed_call(0.2, func() -> void:
+		if is_instance_of(self, PlayerVehicle):
+			global_position = AISpawner.instance.global_position
+			global_rotation = AISpawner.instance.global_rotation
+		else:
+			var spawn_position: Vector3 = AISpawner.instance.get_spawn_position((self as AiVehicleController).ai_idx)
+			position = spawn_position
+			rotation_degrees = Vector3.ZERO
+		linear_velocity = Vector3.ZERO
+		angular_velocity = Vector3.ZERO
+		freeze = false
+		_current_checkpoint_idx = 0
+		_total_reward = 0
+		_total_punishment = 0
+		_finished_laps = 0
+		_last_checkpoint_touch_time = Time.get_ticks_msec()
+		_punished_checkpoints.clear()
+	)
 
 #endregion
 

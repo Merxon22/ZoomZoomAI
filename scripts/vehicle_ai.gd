@@ -10,20 +10,16 @@ func get_obs() -> Dictionary:
 	}
 
 func get_reward() -> float:
-	return _vehicle_control._total_reward - _vehicle_control._total_punishment
+	return reward
 
 func get_action_space() -> Dictionary:
 	return {
-		'throttle': {
-			'size': 1,
-			'action_type': 'continuous',
-		},
-		'steering': {
-			'size': 1,
+		'vehicle_control': {
+			'size': 2,
 			'action_type': 'continuous',
 		},
 	}
 
 func set_action(action: Variant) -> void:
-	_ai_movement.x = clamp(action['steering'][0], -1, 1)
-	_ai_movement.y = clamp(action['throttle'][0], -1, 1)
+	_ai_movement.x = clamp(action['vehicle_control'][0], -1, 1)
+	_ai_movement.y = clamp(action['vehicle_control'][1], -1, 1)

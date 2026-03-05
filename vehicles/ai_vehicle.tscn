@@ -92,7 +92,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2899055, 0)
 script = ExtResource("4_dw8ax")
 
 [node name="StatusText" type="MeshInstance3D" parent="." index="8" unique_id=1906320468]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8048289, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 visible = false
 cast_shadow = 0
 mesh = SubResource("TextMesh_soyy4")
