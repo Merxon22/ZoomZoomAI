@@ -56,11 +56,12 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 64
 text = "Start Race"
 
-[node name="TrainingControl" type="Control" parent="MainUI" unique_id=1943062385 node_paths=PackedStringArray("_focused_ai_label", "_reset_all_ai_button", "_reset_this_ai_button")]
+[node name="TrainingControl" type="Control" parent="MainUI" unique_id=1943062385 node_paths=PackedStringArray("_focused_ai_label", "_reset_player_button", "_reset_all_ai_button", "_reset_this_ai_button")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("2_c2qfn")
 _focused_ai_label = NodePath("VBoxContainer/SetCameraFocus/PanelContainer/Label")
+_reset_player_button = NodePath("VBoxContainer/ResetPlayer")
 _reset_all_ai_button = NodePath("VBoxContainer/ResetAllAI")
 _reset_this_ai_button = NodePath("VBoxContainer/ResetThisAI")
 
@@ -109,7 +110,7 @@ theme_override_font_sizes/font_size = 32
 text = "Reset This AI"
 
 [node name="StartTimer" type="Timer" parent="MainUI" unique_id=1038437403]
-wait_time = 10.0
+wait_time = 5.0
 one_shot = true
 
 [node name="Countdown" type="Label" parent="MainUI" unique_id=1237808734]
@@ -336,22 +337,22 @@ is_final_checkpoint = true
 
 [node name="Agents" type="Node3D" parent="." unique_id=2001831950]
 
-[node name="ThirdPersonCamera" parent="Agents" unique_id=1990453678 node_paths=PackedStringArray("_tracking_vehicle") instance=ExtResource("3_kl1xs")]
+[node name="ThirdPersonCamera" parent="Agents" unique_id=1990453678 instance=ExtResource("3_kl1xs")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.2118845, -7.1622148, 153.82466)
 max_spring_length = 80.0
-_tracking_vehicle = NodePath("../kamaro_body")
-
-[node name="kamaro_body" parent="Agents" unique_id=1412194698 instance=ExtResource("2_i5thi")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -23.734774, -10.470723, 155.2616)
-metadata/_edit_group_ = true
 
 [node name="AiSpawner" type="Node3D" parent="Agents" unique_id=1510795604]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.992804, -10.278779, 154.79552)
 script = ExtResource("10_kb3um")
+_player_vehicle_prefab = ExtResource("2_i5thi")
+_spawn_player = false
 _ai_vehicle_prefab = ExtResource("11_pienw")
 _num_ai_vehicles = 4
 
 [node name="Sync" type="Node" parent="Agents/AiSpawner" unique_id=2061115184]
 script = ExtResource("9_eu57m")
+control_mode = 2
+onnx_model_path = "combined.onnx"
 metadata/_custom_type_script = "uid://bl4h1r2dxik8c"
 
 [connection signal="pressed" from="MainUI/TrainingControl/VBoxContainer/SetCameraFocus/Decrement" to="MainUI/TrainingControl" method="_decrement_focus_ai_idx"]

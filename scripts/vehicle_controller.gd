@@ -170,8 +170,6 @@ func get_sensor_readings() -> Array:
 
 	return lidar_data + [direction_to_next_checkpoint.x, direction_to_next_checkpoint.y, direction_to_next_checkpoint.z]
 
-		
-
 #region Race management
 
 func _on_race_start() -> void:
@@ -196,19 +194,15 @@ func _calculate_direction_reward() -> void:
 	if reward_dot > 0:
 		perform_reward(reward_dot)
 	else:
-		perform_punishment(-reward_dot / 5.0)
+		perform_punishment(-reward_dot)
 
 func reset_vehicle() -> void:
 	# Reset vehicle position, rotation, velocity, and scoring/progress
 	freeze = true
 	TimeUtils.delayed_call(0.2, func() -> void:
-		if is_instance_of(self, PlayerVehicle):
-			global_position = AISpawner.instance.global_position
-			global_rotation = AISpawner.instance.global_rotation
-		else:
-			var spawn_position: Vector3 = AISpawner.instance.get_spawn_position((self as AiVehicleController).ai_idx)
-			position = spawn_position
-			rotation_degrees = Vector3.ZERO
+		var spawn_position: Vector3 = AISpawner.instance.get_spawn_position((self as AiVehicleController).ai_idx) if is_instance_of(self, AiVehicleController) else Vector3.ZERO
+		position = spawn_position
+		rotation_degrees = Vector3.ZERO
 		linear_velocity = Vector3.ZERO
 		angular_velocity = Vector3.ZERO
 		freeze = false

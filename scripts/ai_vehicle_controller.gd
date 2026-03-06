@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 		reset_vehicle()
 		return
 
-	if linear_velocity.length_squared() > 0.25:
+	if abs(kmh_velocity) > 3:
 		_last_time_not_stuck = Time.get_ticks_msec()
 	elif Time.get_ticks_msec() - _last_time_not_stuck > 10000 and Time.get_ticks_msec() - _last_reset_time > 15000:
 		# If the vehicle has been nearly stationary for more than 10 seconds, AND it hasn't been reset recently, reset it
@@ -40,6 +40,7 @@ func _on_race_start() -> void:
 	super._on_race_start()
 	_vehicle_ai.reset()
 	_vehicle_ai.done = false
+	_last_reset_time = Time.get_ticks_msec()
 
 func get_control_input() -> Vector2:
 	return _vehicle_ai._ai_movement
