@@ -352,7 +352,7 @@ _num_ai_vehicles = 4
 [node name="Sync" type="Node" parent="Agents/AiSpawner" unique_id=2061115184]
 script = ExtResource("9_eu57m")
 control_mode = 2
-onnx_model_path = "combined.onnx"
+onnx_model_path = "sb3_example/sb3_example.onnx"
 metadata/_custom_type_script = "uid://bl4h1r2dxik8c"
 
 [connection signal="pressed" from="MainUI/TrainingControl/VBoxContainer/SetCameraFocus/Decrement" to="MainUI/TrainingControl" method="_decrement_focus_ai_idx"]

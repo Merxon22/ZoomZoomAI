@@ -1,10 +1,10 @@
-python .\python\stable_baselines3_example.py ^
+python .\python\custom_framework.py ^
     --env_path=.\Export\RacingCarAI.exe ^
-    --n_parallel=1 ^
-    --speedup=1 ^
-    --timesteps=10 ^
-    --experiment_dir="sb3_example" ^
-    --experiment_name="test_onnx" ^
-    --onnx_export_path=combined.onnx ^
-    --save_model_path=sb3_example_latest.zip ^
+    --n_parallel=16 ^
+    --speedup=32 ^
+    --timesteps=1_000_000 ^
+    --experiment_dir="cnn" ^
+    --experiment_name="cnn" ^
+    --onnx_export_path=cnn.onnx ^
+    --save_model_path=cnn_latest.zip ^
     --save_checkpoint_frequency=50_000

@@ -166,6 +166,8 @@ func get_sensor_readings() -> Array:
 	var lidar_data: Array[float] = _lidar.get_sensor_readings()
 	
 	var next_checkpoint: Checkpoint = GameManager.instance.get_checkpoint(_current_checkpoint_idx)
+	if not next_checkpoint:
+		return lidar_data + [0, 0, 0]
 	var direction_to_next_checkpoint: Vector3 = to_local(next_checkpoint.global_position).normalized()
 
 	return lidar_data + [direction_to_next_checkpoint.x, direction_to_next_checkpoint.y, direction_to_next_checkpoint.z]
