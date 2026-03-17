@@ -6,12 +6,20 @@
 [ext_resource type="PackedScene" uid="uid://cscjsi4i0subd" path="res://vehicles/player_vehicle.tscn" id="2_i5thi"]
 [ext_resource type="Texture2D" uid="uid://tpuivfuaccnm" path="res://textures/checkerboard.png" id="2_seuoh"]
 [ext_resource type="PackedScene" uid="uid://dgn8hn1mnmxty" path="res://camera/third_person_camera.tscn" id="3_kl1xs"]
+[ext_resource type="AudioStream" uid="uid://bgion4vo0i2jr" path="res://audio/race start.mp3" id="3_t0b5o"]
 [ext_resource type="Material" uid="uid://cqmflrkj8cff3" path="res://materials/warning_block_mat.tres" id="4_23tsm"]
+[ext_resource type="AudioStream" uid="uid://b04swylk0tvbv" path="res://audio/finish sfx.mp3" id="4_vvmqy"]
 [ext_resource type="Material" uid="uid://lyrq7537lgw4" path="res://materials/warning_barricade.tres" id="5_aba12"]
 [ext_resource type="PackedScene" uid="uid://clmwwa0arqltl" path="res://scenes/checkpoint_prefab.tscn" id="7_iuiys"]
 [ext_resource type="Script" uid="uid://bl4h1r2dxik8c" path="res://addons/godot_rl_agents/sync.gd" id="9_eu57m"]
 [ext_resource type="Script" uid="uid://bv4b1q58la08r" path="res://scripts/ai_spawner.gd" id="10_kb3um"]
 [ext_resource type="PackedScene" uid="uid://dgbmujdywioxh" path="res://vehicles/ai_vehicle.tscn" id="11_pienw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2qfn"]
+bg_color = Color(0, 0, 0, 0.7529412)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t0b5o"]
+bg_color = Color(0, 0, 0, 0.7529412)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xrwta"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -33,30 +41,84 @@ size = Vector3(21, 1, 28)
 albedo_texture = ExtResource("2_seuoh")
 uv1_scale = Vector3(12, 16, 1)
 
-[node name="TrackAScene" type="Node3D" unique_id=262385687 node_paths=PackedStringArray("start_button", "countdown_timer", "countdown_label")]
+[node name="TrackAScene" type="Node3D" unique_id=262385687 node_paths=PackedStringArray("start_button", "countdown_timer", "countdown_label", "auto_start_label", "start_now_button", "competition_intro_panel", "vehicle_info_panel", "current_lap_label", "current_speed_label", "used_time_label", "ranking_panel", "ranking_label", "finished_time_label", "finish_sfx_player")]
 script = ExtResource("1_6a73h")
-start_button = NodePath("MainUI/StartButton")
-countdown_timer = NodePath("MainUI/StartTimer")
+start_button = NodePath("MainUI/Countdown/StartButton")
+countdown_timer = NodePath("MainUI/Countdown/StartTimer")
 countdown_label = NodePath("MainUI/Countdown")
+auto_start_label = NodePath("MainUI/Countdown/AutoStart")
+start_now_button = NodePath("MainUI/Countdown/StartButton")
+competition_intro_panel = NodePath("MainUI/CompetitionUI/IntroPanel")
+vehicle_info_panel = NodePath("MainUI/CompetitionUI/VehicleInfoPanel")
+current_lap_label = NodePath("MainUI/CompetitionUI/VehicleInfoPanel/VBoxContainer/MarginContainer/HBoxContainer/Lap")
+current_speed_label = NodePath("MainUI/CompetitionUI/VehicleInfoPanel/VBoxContainer/Speed")
+used_time_label = NodePath("MainUI/CompetitionUI/VehicleInfoPanel/VBoxContainer/MarginContainer/HBoxContainer/Timing")
+ranking_panel = NodePath("MainUI/CompetitionUI/GameEndRanking")
+ranking_label = NodePath("MainUI/CompetitionUI/GameEndRanking/Ranking/VBoxContainer/Position")
+finished_time_label = NodePath("MainUI/CompetitionUI/GameEndRanking/Ranking/VBoxContainer/Timing")
+finish_sfx_player = NodePath("MainUI/CompetitionUI/AudioStreamPlayer")
 
 [node name="MainUI" type="CanvasLayer" parent="." unique_id=1330956498]
 
-[node name="StartButton" type="Button" parent="MainUI" unique_id=1728653487]
+[node name="Countdown" type="RichTextLabel" parent="MainUI" unique_id=1092097889]
+custom_minimum_size = Vector2(0, 400)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -46.0
-offset_top = -26.5
-offset_right = 46.0
-offset_bottom = 26.5
+offset_left = -400.0
+offset_top = -380.0
+offset_right = 400.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 240
+theme_override_font_sizes/bold_font_size = 240
+theme_override_font_sizes/bold_italics_font_size = 240
+theme_override_font_sizes/italics_font_size = 240
+theme_override_font_sizes/mono_font_size = 240
+bbcode_enabled = true
+text = "5"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AutoStart" type="Label" parent="MainUI/Countdown" unique_id=1720623942]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -102.5
+offset_right = 102.5
+offset_bottom = 45.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Auto Start In:"
+
+[node name="StartButton" type="Button" parent="MainUI/Countdown" unique_id=1728653487]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -161.0
+offset_top = 80.0
+offset_right = 161.0
+offset_bottom = 176.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 64
-text = "Start Race"
+text = "Start Now"
+
+[node name="StartTimer" type="Timer" parent="MainUI/Countdown" unique_id=1038437403]
+wait_time = 3.0
+one_shot = true
 
 [node name="TrainingControl" type="Control" parent="MainUI" unique_id=1943062385 node_paths=PackedStringArray("_focused_ai_label", "_reset_player_button", "_reset_all_ai_button", "_reset_this_ai_button")]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("2_c2qfn")
@@ -109,37 +171,208 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Reset This AI"
 
-[node name="StartTimer" type="Timer" parent="MainUI" unique_id=1038437403]
-wait_time = 5.0
-one_shot = true
+[node name="CompetitionUI" type="Control" parent="MainUI" unique_id=970083649]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Countdown" type="Label" parent="MainUI" unique_id=1237808734]
+[node name="IntroPanel" type="VBoxContainer" parent="MainUI/CompetitionUI" unique_id=2066179244]
+visible = false
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -68.5
-offset_top = -351.0
-offset_right = 68.5
-offset_bottom = -23.0
+offset_left = -490.0
+offset_top = -230.5
+offset_right = 490.0
+offset_bottom = 230.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 240
-text = "5"
 
-[node name="AutoStart" type="Label" parent="MainUI/Countdown" unique_id=1720623942]
+[node name="IntroPanel" type="PanelContainer" parent="MainUI/CompetitionUI/IntroPanel" unique_id=1289057031]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c2qfn")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUI/CompetitionUI/IntroPanel/IntroPanel" unique_id=736944789]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/CompetitionUI/IntroPanel/IntroPanel/MarginContainer" unique_id=951496031]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainUI/CompetitionUI/IntroPanel/IntroPanel/MarginContainer/VBoxContainer" unique_id=798619067]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Zoom Zoom AI"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="MainUI/CompetitionUI/IntroPanel/IntroPanel/MarginContainer/VBoxContainer" unique_id=1545870440]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "\"Zoom Zoom AI\" is a racing car game. You will compete with several AI drivers trained using reinforcement learning in Godot engine"
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 162
+
+[node name="Spacer" type="Control" parent="MainUI/CompetitionUI/IntroPanel/IntroPanel/MarginContainer/VBoxContainer" unique_id=1843807989]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="ControlTitle" type="Label" parent="MainUI/CompetitionUI/IntroPanel/IntroPanel/MarginContainer/VBoxContainer" unique_id=1063567724]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Control:"
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 162
+
+[node name="ControlDescription" type="Label" parent="MainUI/CompetitionUI/IntroPanel/IntroPanel/MarginContainer/VBoxContainer" unique_id=633545691]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "[W]/[S] -- Accelerate/Decelerate
+[A]/[D] -- Steer Left/Steer Right"
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 162
+
+[node name="Spacer2" type="Control" parent="MainUI/CompetitionUI/IntroPanel/IntroPanel/MarginContainer/VBoxContainer" unique_id=1487764594]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="NumLaps" type="Label" parent="MainUI/CompetitionUI/IntroPanel/IntroPanel/MarginContainer/VBoxContainer" unique_id=1961871414]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Total Laps: 3"
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 162
+
+[node name="StartGame" type="Button" parent="MainUI/CompetitionUI/IntroPanel" unique_id=235109035]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = ">>> Start Race! <<<"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="MainUI/CompetitionUI/IntroPanel" unique_id=804618197]
+stream = ExtResource("3_t0b5o")
+
+[node name="VehicleInfoPanel" type="PanelContainer" parent="MainUI/CompetitionUI" unique_id=203425918]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -102.5
-offset_top = -26.0
-offset_right = 102.5
-offset_bottom = 19.0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
 grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/CompetitionUI/VehicleInfoPanel" unique_id=622818755]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MainUI/CompetitionUI/VehicleInfoPanel/VBoxContainer" unique_id=2119594915]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUI/CompetitionUI/VehicleInfoPanel/VBoxContainer/MarginContainer" unique_id=1648006855]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="Lap" type="Label" parent="MainUI/CompetitionUI/VehicleInfoPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=751112028]
+layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Auto Start In:"
+text = "Lap: 1/3"
+horizontal_alignment = 1
+
+[node name="Timing" type="Label" parent="MainUI/CompetitionUI/VehicleInfoPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1346024097]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "00:45"
+horizontal_alignment = 1
+
+[node name="Speed" type="Label" parent="MainUI/CompetitionUI/VehicleInfoPanel/VBoxContainer" unique_id=1208050967]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "120km/h"
+horizontal_alignment = 1
+
+[node name="GameEndRanking" type="VBoxContainer" parent="MainUI/CompetitionUI" unique_id=799268854]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -338.0
+offset_right = 200.0
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Ranking" type="PanelContainer" parent="MainUI/CompetitionUI/GameEndRanking" unique_id=1865168815]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t0b5o")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainUI/CompetitionUI/GameEndRanking/Ranking" unique_id=1284478466]
+layout_mode = 2
+
+[node name="Position" type="RichTextLabel" parent="MainUI/CompetitionUI/GameEndRanking/Ranking/VBoxContainer" unique_id=1899741606]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 160
+theme_override_font_sizes/bold_font_size = 160
+theme_override_font_sizes/bold_italics_font_size = 160
+theme_override_font_sizes/italics_font_size = 160
+theme_override_font_sizes/mono_font_size = 160
+bbcode_enabled = true
+text = "[i]1st![/i]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Timing" type="RichTextLabel" parent="MainUI/CompetitionUI/GameEndRanking/Ranking/VBoxContainer" unique_id=1741157368]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 80
+theme_override_font_sizes/bold_font_size = 80
+theme_override_font_sizes/bold_italics_font_size = 80
+theme_override_font_sizes/italics_font_size = 80
+theme_override_font_sizes/mono_font_size = 80
+bbcode_enabled = true
+text = "[i]00:45[/i]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Retry" type="Button" parent="MainUI/CompetitionUI/GameEndRanking" unique_id=769190755]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Retry"
+
+[node name="Quit" type="Button" parent="MainUI/CompetitionUI/GameEndRanking" unique_id=2018872613]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="MainUI/CompetitionUI" unique_id=894027735]
+stream = ExtResource("4_vvmqy")
 
 [node name="Environment" type="Node3D" parent="." unique_id=2077007391]
 
@@ -345,7 +578,6 @@ max_spring_length = 80.0
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.992804, -10.278779, 154.79552)
 script = ExtResource("10_kb3um")
 _player_vehicle_prefab = ExtResource("2_i5thi")
-_spawn_player = false
 _ai_vehicle_prefab = ExtResource("11_pienw")
 _num_ai_vehicles = 4
 
@@ -360,5 +592,9 @@ metadata/_custom_type_script = "uid://bl4h1r2dxik8c"
 [connection signal="pressed" from="MainUI/TrainingControl/VBoxContainer/ResetPlayer" to="MainUI/TrainingControl" method="_on_reset_player_pressed"]
 [connection signal="pressed" from="MainUI/TrainingControl/VBoxContainer/ResetAllAI" to="MainUI/TrainingControl" method="_on_reset_all_ai_pressed"]
 [connection signal="pressed" from="MainUI/TrainingControl/VBoxContainer/ResetThisAI" to="MainUI/TrainingControl" method="_on_reset_this_ai_pressed"]
+[connection signal="pressed" from="MainUI/CompetitionUI/IntroPanel/StartGame" to="." method="start_countdown"]
+[connection signal="pressed" from="MainUI/CompetitionUI/IntroPanel/StartGame" to="MainUI/CompetitionUI/IntroPanel/AudioStreamPlayer" method="play"]
+[connection signal="pressed" from="MainUI/CompetitionUI/GameEndRanking/Retry" to="." method="retry_game"]
+[connection signal="pressed" from="MainUI/CompetitionUI/GameEndRanking/Quit" to="." method="quit_game"]
 
 [editable path="Environment/TrackA"]

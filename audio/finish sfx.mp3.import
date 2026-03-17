@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b04swylk0tvbv"
+path="res://.godot/imported/finish sfx.mp3-b8ee864259307d3de933b92b3fc12995.mp3str"
+
+[deps]
+
+source_file="res://audio/finish sfx.mp3"
+dest_files=["res://.godot/imported/finish sfx.mp3-b8ee864259307d3de933b92b3fc12995.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -23,7 +23,7 @@ var kmh_velocity: float:
 		return vehicle_velocity.length() * 3.6 * reverse_multiplier
 
 @export_category('Misc')
-@export var _engine_sound_player: AudioStreamPlayer3D
+@export var _engine_sound_player: AudioStreamPlayer
 @export var exhaust_particle_system: GPUParticles3D
 @export var _status_text_mesh_instance: MeshInstance3D
 var _status_text_mesh: TextMesh
@@ -67,7 +67,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if _engine_sound_player:
-		_engine_sound_player.pitch_scale = remap(absf(kmh_velocity), 0, max_forward_speed, 1.0, 2.0)
+		_engine_sound_player.pitch_scale = remap(absf(kmh_velocity), 0, max_forward_speed * 0.8, 1.0, 3.0)
 	_status_text_mesh.text = (
 		('Player' if is_instance_of(self, PlayerVehicle) else 'AI ' + str((self as AiVehicleController).ai_idx))+ '\n'
 		+ str(floori(kmh_velocity)) + ' km/h, Laps: ' + str(_finished_laps) + '\n'
@@ -81,6 +81,9 @@ func get_control_input() -> Vector2
 
 func _physics_process(delta: float) -> void:
 	_control_input = get_control_input()
+
+	if GameManager.instance.competition_on and _finished_laps >= GameManager.instance.total_laps:
+		_control_input = Vector2.ZERO		# Freeze the vehicle when it finishes the race
 
 	var supposed_forward_vector: Vector3 = transform.basis.z if _control_input.y >= 0 else -transform.basis.z	
 	# If no input on the throttle, or the vehicle is moving to the direction opposite to input, apply brake
@@ -143,6 +146,7 @@ func on_touch_checkpoint(checkpoint: Checkpoint) -> void:
 			# If it's the final checkpoint, also count lap finish and reset checkpoint index
 			_current_checkpoint_idx = 0
 			_finished_laps += 1
+			GameManager.instance.vehicle_finished_lap(self)
 
 	elif not _punished_checkpoints.has(checkpoint):
 		# If the touched checkpoint is not the next one (Likely means the car is driving in the negative direction), give punishment

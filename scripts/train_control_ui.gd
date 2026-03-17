@@ -28,8 +28,10 @@ func _ready() -> void:
 
 	_current_focus_ai_idx = -1 if AISpawner.instance._spawn_player else 0
 
+
 func _process(_delta: float) -> void:
 	_reset_player_button.visible = PlayerVehicle.instance != null
+	visible = not GameManager.instance.competition_on
 
 func _increment_focus_ai_idx() -> void:
 	_current_focus_ai_idx += 1

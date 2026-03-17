@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c323vw04lndiw" path="res://scripts/player_vehicle.gd" id="2_bxnom"]
 [ext_resource type="Script" uid="uid://2to4wkqmnsa1" path="res://lidar/lidar.gd" id="4_soyy4"]
 [ext_resource type="Material" uid="uid://dnsnb37hbny21" path="res://vehicles/statsu_text_mat.tres" id="5_bxnom"]
+[ext_resource type="AudioStream" uid="uid://bvn8frg2sfya0" path="res://audio/engine loop.ogg" id="6_nxscd"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_apw48"]
 points = PackedVector3Array(1.0438293, 0.88876736, 0.65547025, 1.0438293, 0.73419917, 0.65547025, -0.88822085, 0.115926206, 2.1239293, -0.58568054, 1.0624809, -1.0827341, 0.88920814, 0.115926206, -1.8946034, 0.7343827, 0.038702607, 2.0464635, -0.03811059, 0.73419917, 2.2009108, 0.8117954, 0.73419917, -2.5128765, -0.8108081, 0.73419917, -2.5128765, -1.042842, 0.88876736, 0.65547025, 0.5067401, 1.1199657, -0.117249966, -0.88822085, 0.115926206, -1.8946034, 0.9664166, 0.115926206, 1.968998, -0.72702694, 0.2331693, -2.3349519, -0.71864617, 0.0315923, -1.0077592, -0.49410263, 1.107531, 0.14649339, 0.65717417, 0.6568545, 2.1239293, 0.03469118, 1.1273276, -1.0753976, -0.8108081, 0.6568545, 1.968998, 0.71957546, 0.031636473, -1.0076874, -0.7333954, 0.038702607, 2.0464635, 0.9664166, 0.27049443, -1.8946034, -0.9654293, 0.27049443, -1.8946034, -0.9654293, 0.115926206, 1.968998, 0.7280042, 0.23317407, -2.3349214, -0.03811059, 0.81142277, -2.590342, 0.5865775, 1.0624065, -1.0825853, 0.49502602, 1.1074628, 0.14645931, 0.1797305, 0.14858486, 2.1816626, 0.7278738, 0.025312532, 0.9913869, -0.10253427, 0.029610319, -1.2857747, 0.8117954, 0.6568545, 1.968998)
@@ -44,13 +45,14 @@ Point: 5"
 font_size = 32
 depth = 0.01
 
-[node name="PlayerVehicle" unique_id=1412194698 node_paths=PackedStringArray("exhaust_particle_system", "_status_text_mesh_instance") instance=ExtResource("1_v5jur")]
+[node name="PlayerVehicle" unique_id=1412194698 node_paths=PackedStringArray("_engine_sound_player", "exhaust_particle_system", "_status_text_mesh_instance") instance=ExtResource("1_v5jur")]
 collision_layer = 2
 center_of_mass_mode = 1
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("2_bxnom")
 max_wheel_steer = 0.5235987755982988
+_engine_sound_player = NodePath("AudioStreamPlayer")
 exhaust_particle_system = NodePath("ExhuastParticles")
 _status_text_mesh_instance = NodePath("StatusText")
 
@@ -92,3 +94,8 @@ visible = false
 cast_shadow = 0
 mesh = SubResource("TextMesh_soyy4")
 surface_material_override/0 = ExtResource("5_bxnom")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." index="9" unique_id=1012918113]
+stream = ExtResource("6_nxscd")
+volume_db = -15.0
+autoplay = true

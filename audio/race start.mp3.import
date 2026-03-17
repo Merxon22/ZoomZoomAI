@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bgion4vo0i2jr"
+path="res://.godot/imported/race start.mp3-16a0de90acb50b01350314c3bc9343bb.mp3str"
+
+[deps]
+
+source_file="res://audio/race start.mp3"
+dest_files=["res://.godot/imported/race start.mp3-16a0de90acb50b01350314c3bc9343bb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

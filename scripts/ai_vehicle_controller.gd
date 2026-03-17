@@ -49,10 +49,9 @@ func _on_race_start() -> void:
 func get_control_input() -> Vector2:
 	if _sync_node.control_mode == Sync.ControlModes.ONNX_INFERENCE:
 		# When inferencing, add a small of random noise to simulate organic driving
-		var random_amount: float = 0.2
-		var randomized_input: Vector2 = _vehicle_ai._ai_movement + Vector2(randf_range(-random_amount, random_amount), randf_range(-random_amount, random_amount))
+		var random_amount: float = 0.5
+		var randomized_input: Vector2 = _vehicle_ai._ai_movement + Vector2(randf_range(-random_amount, random_amount), 0.15 - 0.05 * ai_idx)
 		randomized_input.x = clamp(randomized_input.x, -1, 1)
-		randomized_input.y = clamp(randomized_input.y, -1, 1)
 		return randomized_input
 
 	return _vehicle_ai._ai_movement

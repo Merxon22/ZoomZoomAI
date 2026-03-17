@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cq3cgj604abio"]
+
+[ext_resource type="AudioStream" uid="uid://vhgfm8e8rkby" path="res://audio/bgm.mp3" id="1_3c3jb"]
+[ext_resource type="Script" uid="uid://dvwee6f83pa7p" path="res://scripts/bgm_player.gd" id="1_q5y64"]
+
+[node name="Bgm" type="AudioStreamPlayer" unique_id=532935289]
+stream = ExtResource("1_3c3jb")
+volume_db = -5.0
+script = ExtResource("1_q5y64")
