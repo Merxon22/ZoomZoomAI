@@ -579,7 +579,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -24.
 script = ExtResource("10_kb3um")
 _player_vehicle_prefab = ExtResource("2_i5thi")
 _ai_vehicle_prefab = ExtResource("11_pienw")
-_num_ai_vehicles = 4
+_num_ai_vehicles = 0
 
 [node name="Sync" type="Node" parent="Agents/AiSpawner" unique_id=2061115184]
 script = ExtResource("9_eu57m")
